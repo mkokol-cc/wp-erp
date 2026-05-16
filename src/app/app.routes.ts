@@ -1,3 +1,16 @@
 import { Routes } from '@angular/router';
+import { ListComponent as ListProduct} from './pages/products/list/list.component';
+import { CreateComponent, CreateComponent as CreateProduct} from './pages/products/create/create.component';
+import { DashboardComponent } from './pages/dashboard/dashboard.component';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+    {
+        path: '', 
+        component: DashboardComponent,
+        children: [
+            { path: 'productos', component: ListProduct },
+            { path: 'productos/nuevo', component: CreateProduct },
+            { path: 'productos/editar/:id', component: CreateComponent },
+        ]
+    }
+];

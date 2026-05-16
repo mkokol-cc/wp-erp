@@ -1,0 +1,286 @@
+<div class="min-h-full py-8 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-6xl mx-auto">
+    <!-- Header -->
+    <header class="mb-10 flex items-center justify-between">
+      <div>
+        <h1 class="text-3xl font-black text-white tracking-tight">{{ productId ? 'Editar' : 'Nuevo' }} Producto</h1>
+        <p class="text-slate-400 mt-1 font-medium">Sincronización automática con WooCommerce API v3</p>
+      </div>
+      <button (click)="productForm.reset()" class="text-sm font-bold text-indigo-600 hover:text-indigo-800 transition-colors">
+        Limpiar formulario
+      </button>
+    </header>
+
+    <form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      
+      <!-- Columna Izquierda: Formulario -->
+      <div class="lg:col-span-2 space-y-8">
+        <div class="bg-slate-900 rounded-3xl shadow-2xl border border-slate-800 overflow-hidden">
+          
+          <!-- Section: Basic Info -->
+          <div class="border-b border-slate-800">
+            <button type="button" (click)="toggleSection('general')" class="w-full p-8 flex items-center justify-between transition-all outline-none group">
+              <h2 class="text-lg font-bold text-slate-200 flex items-center">
+                <span class="w-8 h-8 bg-indigo-500/10 text-indigo-400 rounded-lg flex items-center justify-center mr-3 text-sm font-black group-hover:scale-110 transition-transform">01</span>
+                Información General
+              </h2>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-500 transition-transform duration-300" [class.rotate-180]="openSections['general']" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            @if (openSections['general']) {
+            <div class="p-8 pt-0 grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="md:col-span-2">
+                <label class="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">Nombre del Producto</label>
+                <input type="text" formControlName="name" 
+                  class="w-full px-4 py-3 rounded-2xl border-slate-800 border bg-slate-950 text-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all outline-none placeholder-slate-700"
+                  placeholder="Ej. Silla de Oficina Ergonómica">
+              </div>
+
+              <div class="md:col-span-2">
+                <label class="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">Descripción Corta</label>
+                <textarea formControlName="short_description" rows="2"
+                  class="w-full px-4 py-3 rounded-2xl border-slate-800 border bg-slate-950 text-slate-200 focus:border-indigo-500 transition-all outline-none placeholder-slate-700"
+                  placeholder="Resumen rápido para el listado..."></textarea>
+              </div>
+
+              <div class="flex items-center space-x-3 p-4 bg-slate-950/50 rounded-2xl border border-slate-800">
+                <input type="checkbox" formControlName="featured" id="featured" class="w-5 h-5 rounded border-slate-800 text-indigo-600 focus:ring-indigo-500 bg-slate-900">
+                <label for="featured" class="text-sm font-bold text-slate-300">Producto Destacado</label>
+              </div>
+
+              <div>
+                <label class="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">Visibilidad Catálogo</label>
+                <select formControlName="catalog_visibility" class="w-full px-4 py-3 rounded-2xl border-slate-800 border bg-slate-950 text-slate-200 focus:border-indigo-500 outline-none">
+                  <option value="visible">Visible</option>
+                  <option value="catalog">Solo Catálogo</option>
+                  <option value="search">Solo Búsqueda</option>
+                  <option value="hidden">Oculto</option>
+                </select>
+              </div>
+
+              <div class="md:col-span-2">
+                <label class="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">URL de la Imagen</label>
+                <input type="text" formControlName="image_url" 
+                  class="w-full px-4 py-3 rounded-2xl border-slate-800 border bg-slate-950 text-slate-200 focus:border-indigo-500 transition-all outline-none placeholder-slate-700"
+                  placeholder="https://images.unsplash.com/...">
+              </div>
+
+              <div>
+                <label class="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">Tipo</label>
+                <select formControlName="type" class="w-full px-4 py-3 rounded-2xl border-slate-800 border bg-slate-950 text-slate-200 focus:border-indigo-500 transition-all outline-none appearance-none">
+                  <option value="simple">Simple</option>
+                  <option value="variable">Variable</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">Estado</label>
+                <select formControlName="status" class="w-full px-4 py-3 rounded-2xl border-slate-800 border bg-slate-950 text-slate-200 focus:border-indigo-500 transition-all outline-none appearance-none">
+                  <option value="publish">Publicado</option>
+                  <option value="draft">Borrador</option>
+                </select>
+              </div>
+            </div>
+            }
+          </div>
+
+          <!-- Section: Pricing -->
+          <div class="bg-slate-950/30 border-b border-slate-800">
+            <button type="button" (click)="toggleSection('pricing')" class="w-full p-8 flex items-center justify-between transition-all outline-none group">
+              <h2 class="text-lg font-bold text-slate-200 flex items-center">
+                <span class="w-8 h-8 bg-indigo-500/10 text-indigo-400 rounded-lg flex items-center justify-center mr-3 text-sm font-black group-hover:scale-110 transition-transform">02</span>
+                Precios y SKU
+              </h2>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-500 transition-transform duration-300" [class.rotate-180]="openSections['pricing']" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            @if (openSections['pricing']) {
+            <div class="p-8 pt-0 grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div>
+                <label class="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">SKU</label>
+                <input type="text" formControlName="sku" 
+                  class="w-full px-4 py-3 rounded-2xl border-slate-800 border bg-slate-950 text-slate-200 focus:border-indigo-500 transition-all outline-none placeholder-slate-700"
+                  placeholder="Ejem: FUR-001">
+              </div>
+
+              <div>
+                <label class="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">Precio Normal</label>
+                <input type="number" formControlName="regular_price" 
+                  class="w-full px-4 py-3 rounded-2xl border-slate-800 border bg-slate-950 text-slate-200 focus:border-indigo-500 transition-all outline-none placeholder-slate-700"
+                  placeholder="0.00">
+              </div>
+
+              <div>
+                <label class="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">Precio Rebajado</label>
+                <input type="number" formControlName="sale_price" 
+                  class="w-full px-4 py-3 rounded-2xl border-slate-800 border bg-slate-950 text-slate-200 focus:border-indigo-500 transition-all outline-none placeholder-slate-700"
+                  placeholder="Opcional">
+              </div>
+            </div>
+            }
+          </div>
+
+          <!-- Section: Inventory -->
+          <div class="border-b border-slate-800">
+            <button type="button" (click)="toggleSection('inventory')" class="w-full p-8 flex items-center justify-between transition-all outline-none group">
+              <h2 class="text-lg font-bold text-slate-200 flex items-center">
+                <span class="w-8 h-8 bg-indigo-500/10 text-indigo-400 rounded-lg flex items-center justify-center mr-3 text-sm font-black group-hover:scale-110 transition-transform">03</span>
+                Inventario
+              </h2>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-500 transition-transform duration-300" [class.rotate-180]="openSections['inventory']" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            @if (openSections['inventory']) {
+            <div class="p-8 pt-0 grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="flex items-center space-x-3 p-4 bg-slate-950/50 rounded-2xl border border-slate-800">
+                <input type="checkbox" formControlName="manage_stock" id="manage_stock" class="w-5 h-5 rounded border-slate-800 text-indigo-600 bg-slate-900">
+                <label for="manage_stock" class="text-sm font-bold text-slate-300">Gestionar Stock</label>
+              </div>
+              <div *ngIf="productForm.get('manage_stock')?.value">
+                <label class="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">Cantidad en Stock</label>
+                <input type="number" formControlName="stock_quantity" 
+                  class="w-full px-4 py-3 rounded-2xl border-slate-800 border bg-slate-950 text-slate-200 focus:border-indigo-500 outline-none"
+                  placeholder="0">
+              </div>
+            </div>
+            }
+          </div>
+
+          <!-- Section: Shipping -->
+          <div class="bg-slate-950/30 border-b border-slate-800">
+            <button type="button" (click)="toggleSection('shipping')" class="w-full p-8 flex items-center justify-between transition-all outline-none group">
+              <h2 class="text-lg font-bold text-slate-200 flex items-center">
+                <span class="w-8 h-8 bg-indigo-500/10 text-indigo-400 rounded-lg flex items-center justify-center mr-3 text-sm font-black group-hover:scale-110 transition-transform">04</span>
+                Envío y Dimensiones
+              </h2>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-500 transition-transform duration-300" [class.rotate-180]="openSections['shipping']" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            @if (openSections['shipping']) {
+            <div class="p-8 pt-0 grid grid-cols-2 md:grid-cols-4 gap-4" formGroupName="dimensions">
+              <div class="col-span-2 md:col-span-1">
+                <label class="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">Peso (kg)</label>
+                <input type="text" formControlName="weight"
+                  class="w-full px-4 py-3 rounded-2xl border-slate-800 border bg-slate-950 text-slate-200 focus:border-indigo-500 outline-none"
+                  placeholder="0.00">
+              </div>
+              <div>
+                <label class="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">Largo (cm)</label>
+                <input type="text" formControlName="length" 
+                  class="w-full px-4 py-3 rounded-2xl border-slate-800 border bg-slate-950 text-slate-200 focus:border-indigo-500 outline-none"
+                  placeholder="0">
+              </div>
+              <div>
+                <label class="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">Ancho (cm)</label>
+                <input type="text" formControlName="width" 
+                  class="w-full px-4 py-3 rounded-2xl border-slate-800 border bg-slate-950 text-slate-200 focus:border-indigo-500 outline-none"
+                  placeholder="0">
+              </div>
+              <div>
+                <label class="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">Alto (cm)</label>
+                <input type="text" formControlName="height" 
+                  class="w-full px-4 py-3 rounded-2xl border-slate-800 border bg-slate-950 text-slate-200 focus:border-indigo-500 outline-none"
+                  placeholder="0">
+              </div>
+            </div>
+            }
+          </div>
+
+          <!-- Section: Description -->
+          <div>
+            <button type="button" (click)="toggleSection('description')" class="w-full p-8 flex items-center justify-between transition-all outline-none group">
+              <h2 class="text-lg font-bold text-slate-200 flex items-center">
+                <span class="w-8 h-8 bg-indigo-500/10 text-indigo-400 rounded-lg flex items-center justify-center mr-3 text-sm font-black group-hover:scale-110 transition-transform">05</span>
+                Descripción Detallada
+              </h2>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-500 transition-transform duration-300" [class.rotate-180]="openSections['description']" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            @if (openSections['description']) {
+            <div class="p-8 pt-0">
+              <textarea formControlName="description" rows="4"
+                class="w-full px-4 py-3 rounded-2xl border-slate-800 border bg-slate-950 text-slate-200 focus:border-indigo-500 transition-all outline-none placeholder-slate-700"
+                placeholder="Detalles del producto..."></textarea>
+            </div>
+            }
+          </div>
+
+          <!-- Action Footer -->
+          <div class="p-8 bg-slate-950/50 flex items-center justify-between border-t border-slate-800">
+            @if (!productForm.valid) {
+              <p class="text-slate-500 text-xs italic">Campos obligatorios pendientes</p>
+            }
+            <button type="submit" [disabled]="!productForm.valid || isSubmitting()"
+              class="ml-auto px-8 py-4 bg-indigo-600 text-white font-black rounded-2xl hover:bg-indigo-500 transition-all disabled:opacity-20 shadow-lg shadow-indigo-500/20 uppercase tracking-widest text-xs flex items-center gap-3">
+              @if (isSubmitting()) {
+                <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Publicando...
+              } @else {
+                {{ productId ? 'Actualizar Cambios' : 'Guardar en WooCommerce' }}
+              }
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna Derecha: Categorías y Live Preview -->
+      <div class="space-y-8">
+        
+        <!-- Categories Card -->
+        <div class="bg-slate-900 p-8 rounded-3xl shadow-sm border border-slate-800">
+          <h3 class="text-xs font-black text-slate-500 uppercase tracking-widest mb-6">Categorías</h3>
+          <div class="flex flex-wrap gap-2">
+            @for (cat of categories; track cat.id) {
+              <button type="button" (click)="toggleCategory(cat)"
+                [class]="cat.selected ? 'bg-indigo-600 text-white shadow-md' : 'bg-gray-100 text-gray-500 hover:bg-gray-200'"
+                class="px-4 py-2 rounded-xl text-[10px] font-bold uppercase tracking-wider transition-all">
+                {{ cat.name }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <!-- Real-time Preview -->
+        <div class="sticky top-8">
+          <h3 class="text-xs font-black text-slate-500 uppercase tracking-widest mb-4">Vista Previa</h3>
+          <article class="bg-slate-900 rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-slate-800 ring-1 ring-white/5">
+            <div class="relative aspect-square overflow-hidden bg-gray-100">
+              <img [src]="productForm.get('image_url')?.value || 'https://placehold.co/400x400?text=Sin+Imagen'" 
+                   class="h-full w-full object-cover">
+              <div *ngIf="productForm.get('sale_price')?.value" class="absolute top-4 left-4 bg-rose-500 text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest shadow-lg">
+                Oferta
+              </div>
+            </div>
+            <div class="p-6">
+              <div class="flex gap-1 mb-2">
+                @for (cat of categories; track cat.id) {
+                  @if (cat.selected) { <span class="text-[10px] font-bold text-indigo-500 uppercase tracking-wider">{{ cat.name }}</span> }
+                }
+              </div>
+              <h2 class="text-slate-100 font-bold text-lg mb-4 line-clamp-1">
+                {{ productForm.get('name')?.value || 'Nombre del producto' }}
+              </h2>
+              <div class="flex items-center gap-2">
+                <span class="text-2xl font-black text-white">${{ productForm.get('sale_price')?.value || productForm.get('regular_price')?.value || '0.00' }}</span>
+                <span *ngIf="productForm.get('sale_price')?.value" class="text-sm text-slate-500 line-through font-medium">${{ productForm.get('regular_price')?.value }}</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

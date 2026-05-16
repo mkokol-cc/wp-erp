@@ -1,0 +1,81 @@
+import { HttpClient, HttpHeaders, HttpResponse, HttpParams } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { WooProduct } from '../model/woo-product';
+import { WooProductListParams } from '../model/woo-product-list-params';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class WoocommerceService {
+
+  private http = inject(HttpClient);
+
+  private api = 'http://localhost/erp/wp-json/wc/v3';
+
+  private auth = 'Basic ' + btoa(
+    'matias:8hgpo7f9bd77Y7QHPHC3GQ9V'
+  );
+
+  private headers = new HttpHeaders({
+    Authorization: this.auth,
+    'Content-Type': 'application/json'
+  });
+
+  getProducts(params?: WooProductListParams): Observable<HttpResponse<WooProduct[]>> {
+    let httpParams = new HttpParams();
+
+    if (params) {
+      Object.entries(params).forEach(([key, value]) => {
+        // Solo agregamos el parámetro si tiene un valor real (no vacío, ni null/undefined)
+        if (value !== undefined && value !== null && value !== '') {
+          httpParams = httpParams.set(key, value.toString());
+        }
+      });
+    }
+
+    return this.http.get<WooProduct[]>(
+      `${this.api}/products`,
+      {
+        headers: this.headers,
+        params: httpParams,
+        observe: 'response'
+      }
+    );
+  }
+  createProduct(product: WooProduct): Observable<WooProduct> {
+    return this.http.post<WooProduct>(
+      `${this.api}/products`,
+      product,
+      {
+        headers: this.headers
+      }
+    );
+  }
+  updateProduct(id: number, product: Partial<WooProduct>): Observable<WooProduct> {
+    return this.http.put<WooProduct>(
+      `${this.api}/products/${id}`,
+      product,
+      {
+        headers: this.headers
+      }
+    );
+  }
+  getProductById(id: number): Observable<WooProduct> {
+    return this.http.get<WooProduct>(
+      `${this.api}/products/${id}`,
+      {
+        headers: this.headers
+      }
+    );
+  }
+  deleteProduct(id: number, force:boolean = false): Observable<any> {
+    return this.http.delete(
+      `${this.api}/products/${id}${force ? '?force=true' : ''}`,
+      {
+        headers: this.headers
+      }
+    );
+  }
+
+}
