@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { WooProduct } from '../model/woo-product';
 import { WooProductListParams } from '../model/woo-product-list-params';
+import { environment } from '../../environment/environment.development';
 
 @Injectable({
   providedIn: 'root'
@@ -10,13 +11,8 @@ import { WooProductListParams } from '../model/woo-product-list-params';
 export class WoocommerceService {
 
   private http = inject(HttpClient);
-
-  private api = 'http://localhost/erp/wp-json/wc/v3';
-
-  private auth = 'Basic ' + btoa(
-    'matias:8hgpo7f9bd77Y7QHPHC3GQ9V'
-  );
-
+  private api = environment.apiUrl; // Usa la URL del entorno
+  private auth = environment.wooAuth; // Usa las credenciales del entorno
   private headers = new HttpHeaders({
     Authorization: this.auth,
     'Content-Type': 'application/json'
