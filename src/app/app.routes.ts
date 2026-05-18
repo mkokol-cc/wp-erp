@@ -4,18 +4,22 @@ import { CreateComponent, CreateComponent as CreateProduct} from './pages/produc
 import { ListComponent as ListOrder} from './pages/orders/list/list.component';
 import { CreateComponent as CreateOrder} from './pages/orders/create/create.component';
 import { DashboardComponent } from './pages/dashboard/dashboard.component';
+import { AnalyticsComponent } from './pages/analytics/analytics/analytics.component';
+import { AssistantComponent } from './pages/assistant/assistant.component';
 
 export const routes: Routes = [
     {
         path: '', 
         component: DashboardComponent,
         children: [
+            { path: '', component: AnalyticsComponent, pathMatch: 'full'},
             { path: 'productos', component: ListProduct },
             { path: 'productos/nuevo', component: CreateProduct },
             { path: 'productos/editar/:id', component: CreateComponent },
             { path: 'pedidos', component: ListOrder },
             { path: 'pedidos/nuevo', component: CreateOrder },
             { path: 'pedidos/editar/:id', component: CreateOrder },
+            { path: 'asistente', component: AssistantComponent },
         ]
     }
 ];
