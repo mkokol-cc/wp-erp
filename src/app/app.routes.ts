@@ -6,6 +6,7 @@ import { CreateComponent as CreateOrder} from './pages/orders/create/create.comp
 import { DashboardComponent } from './pages/dashboard/dashboard.component';
 import { AnalyticsComponent } from './pages/analytics/analytics/analytics.component';
 import { AssistantComponent } from './pages/assistant/assistant.component';
+import { PointOfSaleComponent } from './pages/point-of-sale/point-of-sale.component';
 
 export const routes: Routes = [
     {
@@ -21,5 +22,14 @@ export const routes: Routes = [
             { path: 'pedidos/editar/:id', component: CreateOrder },
             { path: 'asistente', component: AssistantComponent },
         ]
+    },
+    {
+        path: 'punto-venta',
+        component: PointOfSaleComponent,
+    },
+    {
+        path: '**',
+        redirectTo: '',
+        pathMatch: 'full'
     }
 ];
