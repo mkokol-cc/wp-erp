@@ -7,13 +7,14 @@ import { DashboardComponent } from './pages/dashboard/dashboard.component';
 import { AnalyticsComponent } from './pages/analytics/analytics/analytics.component';
 import { AssistantComponent } from './pages/assistant/assistant.component';
 import { PointOfSaleComponent } from './pages/point-of-sale/point-of-sale.component';
+import { CustomersComponent } from './pages/customers/customers.component';
 
 export const routes: Routes = [
     {
         path: '', 
         component: DashboardComponent,
         children: [
-            { path: '', component: AnalyticsComponent, pathMatch: 'full'},
+            { path: 'home', component: AnalyticsComponent, pathMatch: 'full'},
             { path: 'productos', component: ListProduct },
             { path: 'productos/nuevo', component: CreateProduct },
             { path: 'productos/editar/:id', component: CreateComponent },
@@ -21,6 +22,7 @@ export const routes: Routes = [
             { path: 'pedidos/nuevo', component: CreateOrder },
             { path: 'pedidos/editar/:id', component: CreateOrder },
             { path: 'asistente', component: AssistantComponent },
+            { path: 'clientes', component: CustomersComponent },
         ]
     },
     {
@@ -29,7 +31,7 @@ export const routes: Routes = [
     },
     {
         path: '**',
-        redirectTo: '',
+        redirectTo: 'home',
         pathMatch: 'full'
     }
 ];

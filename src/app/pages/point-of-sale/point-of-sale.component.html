@@ -1,9 +1,9 @@
-<div class="flex h-screen overflow-hidden bg-slate-950 font-sans text-slate-200">
-
-  <!-- Left Side: Catalog -->
-  <div class="flex-1 flex flex-col p-6 overflow-hidden">
+<div class="flex flex-col lg:flex-row h-screen overflow-hidden bg-slate-950 font-sans text-slate-200">
+  
+  <!-- Catalog Area -->
+  <div class="flex-1 flex flex-col p-4 md:p-6 overflow-hidden">
     <!-- Search Bar -->
-    <div class="mb-6">
+    <div class="mb-4 md:mb-6">
       <div class="relative group max-w-xl">
         <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-500 group-focus-within:text-indigo-400 transition-colors">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
@@ -22,7 +22,7 @@
       @if (isLoading() && products().length === 0) {
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 animate-pulse">
           @for (i of [1,2,3,4,5,6,7,8,9,10]; track $index) {
-            <div class="w-full h-40 bg-slate-900 rounded-2xl border border-slate-800"></div>
+            <div class="h-40 bg-slate-900 rounded-2xl border border-slate-800"></div>
           }
         </div>
       } @else {
@@ -30,9 +30,9 @@
           @for (product of products(); track product.id) {
             <button 
               (click)="addToCart(product)"
-              class="w-full group flex flex-col bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-indigo-500/50 transition-all active:scale-95 text-left shadow-lg"
+              class="group flex flex-col bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-indigo-500/50 transition-all active:scale-95 text-left shadow-lg"
             >
-              <div class="w-full h-28 bg-slate-800 relative overflow-hidden">
+              <div class="h-28 bg-slate-800 relative overflow-hidden">
                 <img 
                   [src]="product.images?.[0]?.src || 'assets/no-image.png'" 
                   class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
@@ -53,10 +53,36 @@
     </div>
   </div>
 
-  <!-- Right Side: Cart & Checkout -->
-  <div class="w-[400px] bg-slate-900 border-l border-slate-800 flex flex-col shadow-2xl">
+  <!-- Bottom Bar (Mobile Only) -->
+  @if (cart().length > 0) {
+    <div class="lg:hidden p-4 bg-slate-900 border-t border-slate-800 flex items-center justify-between animate-slide-up">
+      <div class="flex flex-col">
+        <span class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Total Estimado</span>
+        <span class="text-xl font-black text-white">${{ total() | number:'1.2-2' }}</span>
+      </div>
+      <button 
+        (click)="toggleMobileCart()"
+        class="px-6 py-3 bg-indigo-600 text-white text-sm font-black rounded-2xl shadow-lg shadow-indigo-600/30 flex items-center gap-2 active:scale-95 transition-transform"
+      >
+        <span class="w-6 h-6 flex items-center justify-center bg-white/20 rounded-lg text-xs">{{ cart().length }}</span>
+        Revisar Pedido
+      </button>
+    </div>
+  }
+
+  <!-- Cart Sidebar (Drawer on mobile, Sidebar on desktop) -->
+  <div 
+    [class.translate-x-0]="isMobileCartVisible()"
+    [class.translate-x-full]="!isMobileCartVisible()"
+    class="fixed inset-0 z-50 lg:relative lg:inset-auto lg:translate-x-0 w-full lg:w-[400px] bg-slate-900 lg:border-l border-slate-800 flex flex-col shadow-2xl transition-transform duration-300 ease-in-out"
+  >
     <div class="p-6 border-b border-slate-800 flex items-center justify-between bg-slate-950/30">
-      <h2 class="text-xl font-black tracking-tight text-white uppercase">Venta</h2>
+      <div class="flex items-center gap-3">
+        <button (click)="toggleMobileCart()" class="lg:hidden p-2 -ml-2 text-slate-400 hover:text-white">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <h2 class="text-xl font-black tracking-tight text-white uppercase">Carrito</h2>
+      </div>
       <span class="px-3 py-1 bg-indigo-500/10 text-indigo-400 text-xs font-black rounded-full border border-indigo-500/20">
         {{ cart().length }} Items
       </span>

@@ -167,6 +167,93 @@
     </div>
   </div>
 
+  <!-- STOCK PREDICTION & SALES PERFORMANCE -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    
+    <!-- Stock Prediction Card -->
+    <div class="bg-slate-900 rounded-3xl border border-slate-800 p-8 shadow-2xl flex flex-col relative overflow-hidden">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <h2 class="text-xl font-bold text-white">Predicción de Stock</h2>
+          <p class="text-sm text-slate-500">Inteligencia Preventiva</p>
+        </div>
+        <select (change)="onProductSelect($event)" class="bg-slate-950 text-slate-400 text-[10px] font-black uppercase px-3 py-2 rounded-xl border border-slate-800 outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all">
+          <option>Silla Ergonómica Pro</option>
+          <option>Escritorio Minimal</option>
+          <option>Monitor 4K 27"</option>
+        </select>
+      </div>
+
+      <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+        <div class="space-y-4">
+          <div class="p-6 bg-slate-950 rounded-2xl border border-slate-800 relative overflow-hidden group">
+            <div class="text-[10px] font-black text-slate-600 uppercase tracking-widest mb-1">Agotamiento en</div>
+            <div class="text-4xl font-black text-white">{{ stockPrediction().estimatedDays }} <span class="text-sm text-slate-500 uppercase">días</span></div>
+            <div class="absolute top-0 right-0 h-full w-1 transition-all group-hover:w-2" 
+              [ngClass]="{'bg-amber-500': stockPrediction().status === 'warning', 'bg-rose-500': stockPrediction().status === 'critical', 'bg-emerald-500': stockPrediction().status === 'success'}">
+            </div>
+          </div>
+          <div class="flex items-center justify-between px-2">
+            <span class="text-xs font-bold text-slate-500">Confianza del modelo</span>
+            <span class="text-xs font-black text-indigo-400 bg-indigo-400/10 px-2 py-0.5 rounded-lg">{{ stockPrediction().confidence }}</span>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <p class="text-sm font-medium text-slate-400 leading-relaxed">
+            Basado en tendencias, se recomienda pedir 
+            <span class="text-indigo-400 font-black">{{ stockPrediction().recommendedOrder }} unidades</span> 
+            antes del próximo viernes para mantener stock saludable.
+          </p>
+          <button class="w-full py-3 bg-indigo-600/10 hover:bg-indigo-600 text-indigo-400 hover:text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-xl transition-all border border-indigo-500/20 active:scale-95">
+            Generar Orden
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sales Performance Card -->
+    <div class="bg-slate-900 rounded-3xl border border-slate-800 p-8 shadow-2xl flex flex-col">
+      <h2 class="text-xl font-bold text-white mb-8">Flujo de Inventario</h2>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+        <!-- Top Products -->
+        <div class="space-y-4">
+          <h3 class="text-[10px] font-black text-emerald-500 uppercase tracking-widest flex items-center gap-2">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+            Más Vendidos
+          </h3>
+          @for (prod of salesPerformance().top; track prod.name) {
+            <div class="flex items-center justify-between p-3 bg-slate-950/50 rounded-2xl border border-slate-800/50 group hover:border-indigo-500/30 transition-all">
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-slate-200 truncate">{{ prod.name }}</div>
+                <div class="text-[10px] text-slate-500 font-black">{{ prod.sales }} uds.</div>
+              </div>
+              <span class="text-[9px] font-black text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-lg">{{ prod.trend }}</span>
+            </div>
+          }
+        </div>
+
+        <!-- Bottom Products -->
+        <div class="space-y-4">
+          <h3 class="text-[10px] font-black text-rose-500 uppercase tracking-widest flex items-center gap-2">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+            Menos Vendidos
+          </h3>
+          @for (prod of salesPerformance().bottom; track prod.name) {
+            <div class="flex items-center justify-between p-3 bg-slate-950/50 rounded-2xl border border-slate-800/50 group hover:border-rose-500/30 transition-all">
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-slate-200 truncate">{{ prod.name }}</div>
+                <div class="text-[10px] text-slate-500 font-black">{{ prod.sales }} uds.</div>
+              </div>
+              <span class="text-[9px] font-black text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded-lg">{{ prod.trend }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ALERTS SECTION -->
   @if (alerts().length > 0) {
     <div class="bg-rose-500/10 border border-rose-500/20 p-6 rounded-3xl flex items-center justify-between">

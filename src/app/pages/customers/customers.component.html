@@ -1,0 +1,92 @@
+<div class="bg-transparent">
+  <div class="max-w-full mx-auto">
+    <!-- Header -->
+    <div class="sm:flex sm:items-center justify-between mb-8">
+      <div>
+        <h1 class="text-3xl font-extrabold text-white tracking-tight">Clientes</h1>
+        <p class="mt-2 text-sm text-slate-400">Gestión de la base de clientes.</p>
+      </div>
+      <!-- No "Crear Cliente" button for now, as per request "solo un list" -->
+    </div>
+
+    <!-- Filters & Search -->
+    <div class="mb-8 space-y-4">
+      <div class="flex flex-col md:flex-row gap-4 items-center justify-between">
+        <div class="relative w-full md:w-96 group">
+          <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-500 group-focus-within:text-indigo-400 transition-colors">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </span>
+          <input
+            type="text"
+            [(ngModel)]="searchTerm"
+            (input)="onSearch($event)"
+            placeholder="Buscar por nombre, email, ciudad o país..."
+            class="block w-full pl-10 pr-3 py-2.5 border border-slate-800 rounded-xl bg-slate-900/50 text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all">
+        </div>
+        
+        <!-- No status filter or reset filters button for customers, as per request "solo un list" and service returns all -->
+      </div>
+    </div>
+
+    <!-- Main Table Container -->
+    <div class="bg-slate-900/80 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl backdrop-blur-sm relative">
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-slate-800">
+          <thead class="bg-slate-800/30 text-xs uppercase text-slate-500 font-bold tracking-widest">
+            <tr>
+              <th scope="col" class="px-6 py-4 text-left">ID Cliente</th>
+              <th scope="col" class="px-6 py-4 text-left">Nombre</th>
+              <th scope="col" class="px-6 py-4 text-left">Email</th>
+              <th scope="col" class="px-6 py-4 text-left">Ubicación</th>
+              <th scope="col" class="px-6 py-4 text-left">Pedidos</th>
+              <th scope="col" class="px-6 py-4 text-left">Gasto Total</th>
+              <!-- No "Acciones" column for customers -->
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800">
+            @for (customer of filteredCustomers(); track customer.id) {
+              <tr class="hover:bg-slate-800/40 transition-all duration-200">
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-black text-slate-100">
+                  #{{ customer.id }}
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="text-sm font-bold text-slate-100">{{ customer.first_name }} {{ customer.last_name }}</div>
+                  <div class="text-[10px] text-slate-500 font-mono italic">{{ customer.username }}</div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-400">
+                  {{ customer.email }}
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-400">
+                  {{ customer.city }}, {{ customer.country }}
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-black text-indigo-400">
+                  {{ customer.orders_count }}
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-black text-emerald-400">
+                  ${{ customer.total_spend | number:'1.2-2' }}
+                </td>
+                <!-- No "Acciones" column for customers -->
+              </tr>
+            }
+            @if (filteredCustomers().length === 0 && !isLoading()) {
+              <tr>
+                <td colspan="6" class="px-6 py-12 text-center text-slate-500 italic">
+                  No hay clientes que coincidan con la búsqueda.
+                </td>
+              </tr>
+            }
+            @if (isLoading()) {
+              <tr>
+                <td colspan="6" class="px-6 py-12 text-center text-slate-500 italic">
+                  Cargando clientes...
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <!-- No Pagination Footer for now, as getCustomers() returns a simple array -->
+    </div>
+  </div>
+</div>

@@ -61,4 +61,33 @@ export class AnalyticsComponent {
     { month: 'Jun', height: '70%' },
   ];
 
+  // Datos de Predicción de Stock
+  stockPrediction = signal({
+    product: 'Silla Ergonómica Pro',
+    currentStock: 15,
+    estimatedDays: 12,
+    recommendedOrder: 30,
+    confidence: '94%',
+    status: 'warning' // 'success', 'warning', 'critical'
+  });
+
+  // Datos de Rendimiento de Salidas
+  salesPerformance = signal({
+    top: [
+      { name: 'Teclado Mecánico RGB', sales: 145, trend: '+12%' },
+      { name: 'Monitor 4K 27"', sales: 98, trend: '+5%' },
+      { name: 'Mouse Gamer Wireless', sales: 87, trend: '+8%' }
+    ],
+    bottom: [
+      { name: 'Cable HDMI 1m', sales: 2, trend: '-15%' },
+      { name: 'Adaptador USB-C Viejo', sales: 1, trend: '-20%' },
+      { name: 'Funda Tablet 2018', sales: 0, trend: '0%' }
+    ]
+  });
+
+  onProductSelect(event: Event) {
+    const select = event.target as HTMLSelectElement;
+    console.log('Cambiando predicción para:', select.value);
+    // Aquí conectarías con un servicio para actualizar stockPrediction()
+  }
 }

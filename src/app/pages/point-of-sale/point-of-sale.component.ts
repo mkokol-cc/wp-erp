@@ -27,6 +27,7 @@ export class PointOfSaleComponent implements OnInit {
   products = signal<WooProduct[]>([]);
   cart = signal<CartItem[]>([]);
   isLoading = signal(false);
+  isMobileCartVisible = signal(false); // Nuevo estado para móviles
 
   private searchSubject = new Subject<string>();
 
@@ -85,6 +86,10 @@ export class PointOfSaleComponent implements OnInit {
     });
   }
 
+  toggleMobileCart() {
+    this.isMobileCartVisible.update(v => !v);
+  }
+
   checkout() {
     if (this.cart().length === 0) return;
 
@@ -98,6 +103,7 @@ export class PointOfSaleComponent implements OnInit {
       next: () => {
         this.toastService.show('Venta realizada con éxito');
         this.cart.set([]);
+        this.isMobileCartVisible.set(false); // Cerrar carrito al terminar
         this.isLoading.set(false);
       },
       error: () => {
