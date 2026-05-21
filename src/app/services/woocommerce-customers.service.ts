@@ -12,7 +12,7 @@ export class WoocommerceCustomersService {
   
   private http = inject(HttpClient);
   // Derivamos la base removiendo la versión de WC para acceder a otros namespaces (analytics)
-  private api = environment.apiUrl.split('/wc/v3')[0]; 
+  private api = environment.apiUrl.split('/wc/v3')[0];
   
   private getHeaders(): HttpHeaders {
     return new HttpHeaders({

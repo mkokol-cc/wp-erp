@@ -7,6 +7,7 @@ import { WooProduct } from '../../model/woo-product';
 import { WooOrderLineItem } from '../../model/woo-order-line-item';
 import { Subject, debounceTime, distinctUntilChanged } from 'rxjs';
 import { ToastService } from '../../services/toast.service';
+import { environment } from '../../../environment/environment.development';
 
 interface CartItem extends WooProduct {
   quantity: number;
@@ -92,6 +93,11 @@ export class PointOfSaleComponent implements OnInit {
 
   checkout() {
     if (this.cart().length === 0) return;
+
+    if (environment.demoMode) {
+      this.toastService.show('Modo demostración: Los cambios no se guardarán.', 'info');
+      return;
+    }
 
     const lineItems: WooOrderLineItem[] = this.cart().map(item => ({
       product_id: item.id,

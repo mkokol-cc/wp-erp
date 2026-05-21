@@ -13,13 +13,6 @@ export class WoocommerceService {
   private http = inject(HttpClient);
   private api = environment.apiUrl; // Usa la URL del entorno
 
-  private getHeaders(): HttpHeaders {
-    return new HttpHeaders({
-      Authorization: environment.wooAuth,
-      'Content-Type': 'application/json'
-    });
-  }
-
   getProducts(params?: WooProductListParams): Observable<HttpResponse<WooProduct[]>> {
     let httpParams = new HttpParams();
 
@@ -35,7 +28,7 @@ export class WoocommerceService {
     return this.http.get<WooProduct[]>(
       `${this.api}/products`,
       {
-        headers: this.getHeaders(),
+        headers: this.getHeaders(), // Usar el método getHeaders
         params: httpParams,
         observe: 'response'
       }
@@ -46,7 +39,7 @@ export class WoocommerceService {
       `${this.api}/products`,
       product,
       {
-        headers: this.getHeaders()
+        headers: this.getHeaders() // Usar el método getHeaders
       }
     );
   }
@@ -55,7 +48,7 @@ export class WoocommerceService {
       `${this.api}/products/${id}`,
       product,
       {
-        headers: this.getHeaders()
+        headers: this.getHeaders() // Usar el método getHeaders
       }
     );
   }
@@ -63,7 +56,7 @@ export class WoocommerceService {
     return this.http.get<WooProduct>(
       `${this.api}/products/${id}`,
       {
-        headers: this.getHeaders()
+        headers: this.getHeaders() // Usar el método getHeaders
       }
     );
   }
@@ -71,9 +64,16 @@ export class WoocommerceService {
     return this.http.delete(
       `${this.api}/products/${id}${force ? '?force=true' : ''}`,
       {
-        headers: this.getHeaders()
+        headers: this.getHeaders() // Usar el método getHeaders
       }
     );
+  }
+
+  private getHeaders(): HttpHeaders {
+    return new HttpHeaders({
+      Authorization: environment.wooAuth,
+      'Content-Type': 'application/json'
+    });
   }
 
 }

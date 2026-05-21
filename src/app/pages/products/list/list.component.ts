@@ -9,6 +9,7 @@ import { ToastService } from '../../../services/toast.service';
 import { Subject, Subscription } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { FormsModule } from '@angular/forms';
+import { environment } from '../../../../environment/environment.development';
 
 @Component({
   selector: 'app-list',
@@ -97,6 +98,12 @@ export class ListComponent implements OnInit, OnDestroy {
       message: `¿Seguro que deseas eliminar "${product.name}"?`
     });
     if (!confirmed) return;
+
+    if (environment.demoMode) {
+      this.toastService.show('Modo demostración: Los cambios no se guardarán.', 'info');
+      return;
+    }
+
     this.wooService.deleteProduct(product.id!, false).subscribe({
       next: () => {
         this.toastService.show('Producto eliminado correctamente');

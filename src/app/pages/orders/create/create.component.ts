@@ -4,6 +4,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Router, ActivatedRoute, RouterModule } from '@angular/router';
 import { WoocommerceOrderService } from '../../../services/woocommerce-order.service';
 import { ToastService } from '../../../services/toast.service';
+import { environment } from '../../../../environment/environment.development';
 
 @Component({
   selector: 'app-create',
@@ -105,6 +106,11 @@ export class CreateComponent implements OnInit {
 
   onSubmit() {
     if (this.orderForm.valid) {
+      if (environment.demoMode) {
+        this.toastService.show('Modo demostración: Los cambios no se guardarán.', 'info');
+        return;
+      }
+
       this.isSubmitting.set(true);
       const payload = this.orderForm.value;
 

@@ -9,6 +9,7 @@ import { WooOrder } from '../../../model/woo-order';
 import { WooOrderListParams } from '../../../model/woo-order-list-params';
 import { ToastService } from '../../../services/toast.service';
 import { ConfirmService } from '../../../services/confirm.service';
+import { environment } from '../../../../environment/environment.development';
 
 @Component({
   selector: 'app-list',
@@ -114,6 +115,11 @@ export class ListComponent implements OnInit, OnDestroy {
     });
 
     if (!confirmed) return;
+
+    if (environment.demoMode) {
+      this.toastService.show('Modo demostración: Los cambios no se guardarán.', 'info');
+      return;
+    }
 
     this.orderService.deleteOrder(order.id!, false).subscribe({
       next: () => {

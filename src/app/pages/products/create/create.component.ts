@@ -4,6 +4,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Router, ActivatedRoute } from '@angular/router';
 import { ToastService } from '../../../services/toast.service';
 import { WoocommerceService } from '../../../services/woocommerce.service';
+import { environment } from '../../../../environment/environment.development';
 
 @Component({
   selector: 'app-create',
@@ -116,6 +117,11 @@ export class CreateComponent implements OnInit {
 
   onSubmit() {
     if (this.productForm.valid) {
+      if (environment.demoMode) {
+        this.toastService.show('Modo demostración: Los cambios no se guardarán.', 'info');
+        return;
+      }
+
       this.isSubmitting.set(true);
       const rawData = this.productForm.value;
       
