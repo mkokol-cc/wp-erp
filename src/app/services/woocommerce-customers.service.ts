@@ -11,15 +11,14 @@ import { environment } from '../../environment/environment.development';
 export class WoocommerceCustomersService {
   
   private http = inject(HttpClient);
-  private api = "http://localhost/erp/wp-json"; // Usa la URL del entorno
-  private auth = environment.wooAuth; // Usa las credenciales del entorno
+  // Derivamos la base removiendo la versión de WC para acceder a otros namespaces (analytics)
+  private api = environment.apiUrl.split('/wc/v3')[0]; 
   
   private getHeaders(): HttpHeaders {
     return new HttpHeaders({
-      Authorization: this.auth,
+      Authorization: environment.wooAuth,
       'Content-Type': 'application/json'
     });
-
   }
 
   getCustomers(): Observable<WooAnalyticsCustomer[]> {

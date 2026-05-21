@@ -33,12 +33,14 @@ export class DashboardComponent {
         'productos': 'Gestión de Productos',
         'pedidos': 'Listado de Pedidos',
         'clientes': 'Directorio de Clientes',
-        'asistente-virtual': 'Asistente IA',
-        'analytics': 'Análisis de Negocio',
+        'asistente': 'Asistente IA',
+        'reportes': 'Reportes Inteligentes',
+        'usuarios': 'Gestión de Usuarios',
+        'caja': 'Contabilidad y Caja',
         'nuevo': 'Crear Nuevo',
         'editar': 'Modificar Registro',
         'home': 'Mi Negocio',
-        'config': 'Configuraciones'
+        'configuracion': 'Ajustes del Sistema'
       };
       return labelMap[lastPart] || lastPart.charAt(0).toUpperCase() + lastPart.slice(1);
     })

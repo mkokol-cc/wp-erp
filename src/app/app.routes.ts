@@ -8,6 +8,10 @@ import { AnalyticsComponent } from './pages/analytics/analytics/analytics.compon
 import { AssistantComponent } from './pages/assistant/assistant.component';
 import { PointOfSaleComponent } from './pages/point-of-sale/point-of-sale.component';
 import { CustomersComponent } from './pages/customers/customers.component';
+import { ConfigurationComponent } from './pages/configuration/configuration.component';
+import { UsersComponent } from './pages/users/users.component';
+import { CashComponent } from './pages/cash/cash.component';
+import { ReportsComponent } from './pages/reports/reports.component';
 
 export const routes: Routes = [
     {
@@ -23,6 +27,11 @@ export const routes: Routes = [
             { path: 'pedidos/editar/:id', component: CreateOrder },
             { path: 'asistente', component: AssistantComponent },
             { path: 'clientes', component: CustomersComponent },
+            //estos estan sin hacer
+            { path: 'configuracion', component: ConfigurationComponent },
+            { path: 'usuarios', component: UsersComponent },
+            { path: 'caja', component: CashComponent },
+            { path: 'reportes', component: ReportsComponent },
         ]
     },
     {

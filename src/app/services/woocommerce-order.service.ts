@@ -19,13 +19,12 @@ import { environment } from '../../environment/environment.development';
 export class WoocommerceOrderService {
   private http = inject(HttpClient);
   private api = environment.apiUrl; // Usa la URL del entorno
-  private auth = environment.wooAuth; // Usa las credenciales del entorno
+
   private getHeaders(): HttpHeaders {
     return new HttpHeaders({
-      Authorization: this.auth,
+      Authorization: environment.wooAuth,
       'Content-Type': 'application/json'
     });
-
   }
 
   getOrders(params?: WooOrderListParams): Observable<HttpResponse<WooOrder[]>> {
