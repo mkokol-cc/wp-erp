@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "repository": {
+    "name": "wp-erp",
+    "url": "https://github.com/mkokol-cc/wp-erp",
+    "visibility": "PUBLIC",
+    "type": "frontend",
+    "status": "activo/reciente",
+    "is_demo": false,
+    "created_at": "2026-05-16",
+    "last_activity": "2026-05-21",
+    "default_branch": "main"
+  },
+  "technical": {
+    "languages": [
+      "CSS",
+      "HTML",
+      "JavaScript",
+      "TypeScript"
+    ],
+    "frameworks": [
+      "Angular CLI workspace",
+      "Angular ^17.3.0",
+      "TypeScript"
+    ],
+    "libraries": [
+      "RxJS",
+      "Tailwind CSS"
+    ],
+    "databases": [],
+    "architecture": [],
+    "integrations": [
+      "WooCommerce REST API"
+    ],
+    "infrastructure": [],
+    "testing_tools": [
+      "Pruebas unitarias frontend (*.spec.ts)"
+    ],
+    "capabilities": [
+      "Consumo HTTP desde frontend Angular",
+      "Formularios reactivos y validaciones",
+      "HTTP Interceptors (Angular)",
+      "Routing SPA"
+    ]
+  },
+  "functional": {
+    "domain": "punto de venta / comercial",
+    "main_objective": "ERP con WooCommerce como API",
+    "implemented_features": [
+      "Capa/servicios de lógica de negocio (6 archivos detectados)",
+      "Interfaz frontend basada en componentes Angular (17 componentes)",
+      "Navegación por rutas SPA (16 rutas detectadas)",
+      "Mecanismos de autenticación/autorización (indicios en código/config)",
+      "Integración con WooCommerce API (indicios en código)",
+      "Presencia de pruebas automatizadas (1 archivos de test/spec)",
+      "Manejo de archivos/uploads (indicio)"
+    ],
+    "partial_features": [
+      "Pipeline CI/CD"
+    ],
+    "planned_features": []
+  },
+  "evaluation": {
+    "technical_complexity": 5,
+    "implementation_depth": 8,
+    "technical_quality": 6,
+    "professional_relevance": 7,
+    "portfolio_potential": 8,
+    "documentation_quality": 6,
+    "confidence": 8
+  },
+  "professional_profiles": [
+    "Frontend Developer",
+    "Angular Developer",
+    "QA Automation (básico)"
+  ],
+  "limitations": [
+    "No se observó configuración de CI/CD en los archivos inspeccionados.",
+    "Análisis basado en inspección remota por API de archivos clave (sin clonado ni ejecución); pueden existir módulos no cubiertos."
+  ],
+  "analysis": {
+    "date": "2026-12-09",
+    "version": 1,
+    "completeness": "alta (cobertura amplia de archivos clave)",
+    "files_inspected": 57,
+    "files_total": 101
+  }
+}
