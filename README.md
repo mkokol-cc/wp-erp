@@ -1,27 +1,46 @@
-# ErpTailwind
+# wp-erp — Angular back-office on top of the WooCommerce REST API
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.8.
+Single-page ERP-style admin panel that uses a WooCommerce store as its backend. It manages products, orders and customers through the WooCommerce REST API v3, so no custom server is required.
 
-## Development server
+> Runs in **demo mode** against a demo store. No production or client usage is claimed.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Features present in the code
 
-## Code scaffolding
+| Route | Purpose |
+|---|---|
+| `/home` | Analytics dashboard |
+| `/productos`, `/productos/nuevo`, `/productos/editar/:id` | Product list, create, edit |
+| `/pedidos`, `/pedidos/nuevo`, `/pedidos/editar/:id` | Order list, create, edit |
+| `/clientes` | Customers |
+| `/asistente` | Assistant page (purpose not documented in code; not verified) |
+| `/configuracion`, `/usuarios` | Settings and users |
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Stack
 
-## Build
+Angular 17.3 (route-based pages), Tailwind CSS 3.4, RxJS, HTTP interceptors, WooCommerce REST API v3. One spec file.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Architecture
 
-## Running unit tests
+```mermaid
+flowchart LR
+  SPA[Angular 17 SPA<br/>services · interceptors] -- "HTTPS · /wp-json/wc/v3" --> WC[WooCommerce store<br/>WordPress]
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+The API URL and authentication are defined in `src/environment/environment*.ts`.
 
-## Running end-to-end tests
+## Run locally
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+```bash
+npm install
+npm start        # ng serve -> http://localhost:4200
+npm run build    # production build
+```
 
-## Further help
+Point `apiUrl` at your own WooCommerce store and generate an **application password** for a dedicated user. Do not commit it.
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+## Known limitations
+
+- **Credentials in a browser app are never secret.** The current design sends WooCommerce Basic Auth from the client, so the key is visible to anyone who opens the bundle. A real deployment needs a thin backend/proxy that holds the keys. This is the main architectural gap of the project.
+- Demo credentials were committed in the environment files and have to be revoked (see security notes).
+- Only one unit test; no CI.
+- The `docs/` folder contains a prebuilt bundle rather than documentation.
