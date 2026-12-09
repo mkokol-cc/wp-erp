@@ -1,8 +1,8 @@
 export const environment = {
   production: true,
-  //apiUrl: 'http://localhost/erp/wp-json/wc/v3',
-  //wooAuth: 'Basic ' + btoa('matias:X4tdMfy2LFMCQlcpquy5FYYe'),
-  apiUrl: 'https://digitalwings-demo-erp.wasmer.app/wp-json/wc/v3',
-  wooAuth: 'Basic ' + btoa('matias:IyXf704dj0hKnvzKoNHNXY9H'),
+  // Configure via build-time replacement or a local environment file (do not commit real credentials).
+  apiUrl: 'https://your-woocommerce-site.example/wp-json/wc/v3',
+  // WooCommerce Basic Auth: base64("consumer_key:consumer_secret") — use a dedicated demo key.
+  wooAuth: 'Basic ' + btoa('demo_user:demo_app_password'),
   demoMode: true
 };
